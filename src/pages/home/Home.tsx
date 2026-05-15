@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 function Home() {
     return (
         <div className="bg-stone-800 flex justify-center min-h-[80vh]">
@@ -7,12 +9,16 @@ function Home() {
               <p className='text-xl'>Elixires, Ervas e Ataduras para suas aventuras.</p>
   
               <div className="flex justify-around gap-4">
-                <button className='rounded bg-amber-700 text-stone-100 py-2 px-4 hover:bg-amber-800 transition-colors'>Ver Poções</button>
+                {/* O LINK ENVOLVENDO O BOTÃO PARA DIRECIONAR À LISTA */}
+                <Link to="/categorias">
+                  <button className='rounded bg-amber-700 text-stone-100 py-2 px-4 hover:bg-amber-800 transition-colors'>
+                    Ver Poções
+                  </button>
+                </Link>
               </div>
             </div>
             <div className="flex justify-center items-center">
-              {/*substituir depois por um escudo ou poção */}
-              <img src="https://ik.imagekit.io/seu_usuario/pocao.png" alt="Poção Curativa" className='w-2/3' />
+              <img src="src/assets/apothecary.png" alt="Apotecário" className='w-2/3' />
             </div>
           </div>
         </div>

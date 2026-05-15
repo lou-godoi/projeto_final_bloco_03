@@ -26,7 +26,7 @@ function ListaCategorias() {
             <ClipLoader color="#d97706" size={80} />
         </div>
       )}
-      <div className="flex justify-center w-full my-4">
+      <div className="flex justify-center w-full py-4">
         <div className="container flex flex-col">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {categorias.map((categoria) => (

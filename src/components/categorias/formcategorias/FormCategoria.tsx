@@ -31,18 +31,18 @@ function FormCategoria() {
     if (id !== undefined) {
       try {
         await atualizar(`/categorias`, categoria, setCategoria)
-        alert('Categoria atualizada com sucesso')
+        alert('Categoria atualizada com sucesso!')
         retornar()
       } catch (error: any) {
-        alert('Erro ao atualizar a Categoria')
+        alert('Erro ao atualizar a categoria.')
       }
     } else {
       try {
         await cadastrar(`/categorias`, categoria, setCategoria)
-        alert('Categoria cadastrada com sucesso')
+        alert('Categoria cadastrada com sucesso!')
         retornar()
       } catch (error: any) {
-        alert('Erro ao cadastrado a Categoria')
+        alert('Erro ao cadastrar a categoria. Verifique os campos.')
       }
     }
   }
@@ -54,23 +54,41 @@ function FormCategoria() {
   return (
     <div className="container flex flex-col items-center justify-center mx-auto text-amber-50">
       <h1 className="text-4xl text-center my-8 text-amber-500 font-bold">
-        {id === undefined ? 'Cadastre uma nova Categoria' : 'Editar Categoria'}
+        {id === undefined ? 'Cadastre uma nova categoria' : 'Editar Categoria'}
       </h1>
 
       <form className="w-1/2 flex flex-col gap-4" onSubmit={gerarNovaCategoria}>
+        
+        {/* INPUT NOME / TIPO */}
+        <div className="flex flex-col gap-2">
+          <label htmlFor="nome">Nome da Categoria</label>
+          <input
+            type="text"
+            placeholder="Ex: Ervas Auxiliares"
+            name='nome'
+            className="border-2 border-amber-700 bg-stone-700 rounded p-2 text-amber-50"
+            value={categoria.nome || ''}
+            onChange={(e: ChangeEvent<HTMLInputElement>) => atualizarEstado(e)}
+            required
+          />
+        </div>
+
+        {/* INPUT DESCRIÇÃO */}
         <div className="flex flex-col gap-2">
           <label htmlFor="descricao">Descrição da Categoria</label>
           <input
             type="text"
-            placeholder="Ex: Ervas Curativas"
+            placeholder="Ex: Plantas e raízes com propriedades curativas leves."
             name='descricao'
-            className="border-2 border-amber-700 bg-stone-700 rounded p-2"
+            className="border-2 border-amber-700 bg-stone-700 rounded p-2 text-amber-50"
             value={categoria.descricao || ''}
             onChange={(e: ChangeEvent<HTMLInputElement>) => atualizarEstado(e)}
+            required
           />
         </div>
+
         <button
-          className="rounded text-stone-900 bg-amber-500 hover:bg-amber-600 w-1/2 py-2 mx-auto block font-bold"
+          className="rounded text-stone-900 bg-amber-500 hover:bg-amber-600 w-1/2 py-2 mx-auto block font-bold mt-4"
           type="submit"
         >
           {id === undefined ? 'Cadastrar' : 'Editar'}
