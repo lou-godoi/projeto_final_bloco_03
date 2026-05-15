@@ -1,7 +1,8 @@
-import { type ChangeEvent, useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import type Categoria from '../../../models/Categoria';
-import { atualizar, buscar, cadastrar } from '../../../services/Service';
+import { type ChangeEvent, useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import type Categoria from "../../../models/Categoria";
+import { atualizar, buscar, cadastrar } from "../../../services/Service";
+import { toast } from "react-toastify";
 
 function FormCategoria() {
   const [categoria, setCategoria] = useState<Categoria>({} as Categoria);
@@ -14,60 +15,59 @@ function FormCategoria() {
 
   useEffect(() => {
     if (id !== undefined) {
-      buscarPorId(id)
+      buscarPorId(id);
     }
-  }, [id])
+  }, [id]);
 
   function atualizarEstado(e: ChangeEvent<HTMLInputElement>) {
     setCategoria({
       ...categoria,
-      [e.target.name]: e.target.value
-    })
+      [e.target.name]: e.target.value,
+    });
   }
 
   async function gerarNovaCategoria(e: ChangeEvent<HTMLFormElement>) {
-    e.preventDefault()
+    e.preventDefault();
 
     if (id !== undefined) {
       try {
-        await atualizar(`/categorias`, categoria, setCategoria)
-        alert('Categoria atualizada com sucesso!')
-        retornar()
+        await atualizar(`/categorias`, categoria, setCategoria);
+        toast.success("📜 Fórmula botânica reescrita com sucesso!");
+        retornar();
       } catch (error: any) {
-        alert('Erro ao atualizar a categoria.')
+        toast.error("🔮 As energias falharam. Erro ao atualizar a categoria.");
       }
     } else {
       try {
-        await cadastrar(`/categorias`, categoria, setCategoria)
-        alert('Categoria cadastrada com sucesso!')
-        retornar()
-      } catch (error: any) {
-        alert('Erro ao cadastrar a categoria. Verifique os campos.')
+        await cadastrar(`/categorias`, categoria, setCategoria);
+        toast.success("📜 Nova fórmula botânica pergaminhada com sucesso!");
+        retornar();
+      } catch (error) {
+        toast.error("🔮 As energias falharam. Erro ao cadastrar a categoria.");
       }
     }
   }
 
   function retornar() {
-    navigate("/categorias")
+    navigate("/categorias");
   }
 
   return (
     <div className="container flex flex-col items-center justify-center mx-auto text-amber-50">
       <h1 className="text-4xl text-center my-8 text-amber-500 font-bold">
-        {id === undefined ? 'Cadastre uma nova categoria' : 'Editar Categoria'}
+        {id === undefined ? "Cadastre uma nova categoria" : "Editar Categoria"}
       </h1>
 
       <form className="w-1/2 flex flex-col gap-4" onSubmit={gerarNovaCategoria}>
-        
         {/* INPUT NOME / TIPO */}
         <div className="flex flex-col gap-2">
           <label htmlFor="nome">Nome da Categoria</label>
           <input
             type="text"
             placeholder="Ex: Ervas Auxiliares"
-            name='nome'
+            name="nome"
             className="border-2 border-amber-700 bg-stone-700 rounded p-2 text-amber-50"
-            value={categoria.nome || ''}
+            value={categoria.nome || ""}
             onChange={(e: ChangeEvent<HTMLInputElement>) => atualizarEstado(e)}
             required
           />
@@ -79,9 +79,9 @@ function FormCategoria() {
           <input
             type="text"
             placeholder="Ex: Plantas e raízes com propriedades curativas leves."
-            name='descricao'
+            name="descricao"
             className="border-2 border-amber-700 bg-stone-700 rounded p-2 text-amber-50"
-            value={categoria.descricao || ''}
+            value={categoria.descricao || ""}
             onChange={(e: ChangeEvent<HTMLInputElement>) => atualizarEstado(e)}
             required
           />
@@ -91,7 +91,7 @@ function FormCategoria() {
           className="rounded text-stone-900 bg-amber-500 hover:bg-amber-600 w-1/2 py-2 mx-auto block font-bold mt-4"
           type="submit"
         >
-          {id === undefined ? 'Cadastrar' : 'Editar'}
+          {id === undefined ? "Cadastrar" : "Editar"}
         </button>
       </form>
     </div>

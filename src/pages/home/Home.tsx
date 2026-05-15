@@ -9,7 +9,6 @@ function Home() {
               <p className='text-xl'>Elixires, Ervas e Ataduras para suas aventuras.</p>
   
               <div className="flex justify-around gap-4">
-                {/* O LINK ENVOLVENDO O BOTÃO PARA DIRECIONAR À LISTA */}
                 <Link to="/categorias">
                   <button className='rounded bg-amber-700 text-stone-100 py-2 px-4 hover:bg-amber-800 transition-colors'>
                     Ver Poções

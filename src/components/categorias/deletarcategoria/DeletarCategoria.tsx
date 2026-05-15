@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import type Categoria from '../../../models/Categoria'
 import { buscar, deletar } from '../../../services/Service'
+import { ToastAlerta } from '../../../utils/ToastAlerta'
 
 function DeletarCategoria() {
     const [categoria, setCategoria] = useState<Categoria>({} as Categoria)
@@ -25,15 +26,15 @@ function DeletarCategoria() {
     async function deletarCategoria() {
         try {
             await deletar(`/categorias/${id}`)
-            alert('Categoria apagada com sucesso')
+            ToastAlerta('Fórmula botânica exinguida!🪴', 'sucesso')
         } catch (error) {
-            alert('Erro ao apagar a Categoria')
+            ToastAlerta('Erro ao extinguir a fórmula botânica.', 'erro')
         }
         retornar()
     }
 
     return (
-        <div className='container w-1/3 mx-auto text-amber-50 my-8'>
+        <div className='container w-1/3 mx-auto text-amber-50 py-8'>
             <h1 className='text-4xl text-center my-4 font-bold text-red-500'>Deletar Categoria</h1>
             <p className='text-center font-semibold mb-4'>Você tem certeza de que deseja apagar a categoria a seguir?</p>
             <div className='border border-red-700 flex flex-col rounded-2xl overflow-hidden justify-between bg-stone-700'>
