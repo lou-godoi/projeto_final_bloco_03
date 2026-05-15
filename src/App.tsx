@@ -12,7 +12,6 @@ function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/home" element={<Home />} />
-              {/* Deixando as rotas preparadas para a etapa 3 */}
             </Routes>
           </div>
           <Footer />
