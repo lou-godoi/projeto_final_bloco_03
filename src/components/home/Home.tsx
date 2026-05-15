@@ -11,7 +11,7 @@ function Home() {
               </div>
             </div>
             <div className="flex justify-center items-center">
-              {/* Imagem de placeholder - substitua depois por um escudo ou poção */}
+              {/* substituir depois por um escudo ou poção */}
               <img src="https://ik.imagekit.io/seu_usuario/pocao.png" alt="Poção Curativa" className='w-2/3' />
             </div>
           </div>
